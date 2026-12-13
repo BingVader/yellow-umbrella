@@ -18,7 +18,13 @@
   </head>
   <body>
     <script type="module">
-      import { createScreenEffect } from './vendor/yellow-umbrella.js';
+      let mod;
+      try {
+        mod = await import('../dist/index.js');
+      } catch {
+        mod = await import('./vendor/yellow-umbrella.js');
+      }
+      const { createScreenEffect } = mod;
 
       const fx = createScreenEffect({
         preset: 'snow',

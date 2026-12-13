@@ -20,9 +20,9 @@ let overlayWindow = null;
 let tray = null;
 
 const state = {
-  preset: 'snow',
-  interaction: 'repel',
-  intensity: 1,
+  preset: process.env.YU_PRESET || 'snow',
+  interaction: process.env.YU_INTERACTION || 'repel',
+  intensity: Number(process.env.YU_INTENSITY) || 1,
   running: true,
 };
 
@@ -134,6 +134,7 @@ function createOverlayWindow() {
   overlayWindow.setIgnoreMouseEvents(true, { forward: true });
 
   overlayWindow.loadFile(path.join(__dirname, 'index.html'));
+  overlayWindow.webContents.on('did-finish-load', sendOptions);
 }
 
 app.whenReady().then(() => {

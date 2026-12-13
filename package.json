@@ -1,6 +1,6 @@
 {
   "name": "yellow-umbrella",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript library for interactive, high-performance holiday and seasonal viewport effects.",
   "keywords": [
     "seasonal",
@@ -35,8 +35,15 @@
       "require": "./dist/react.cjs"
     }
   },
+  "bin": {
+    "yellow-umbrella": "./bin/cli.mjs"
+  },
   "files": [
     "dist",
+    "bin",
+    "overlay/main.cjs",
+    "overlay/preload.cjs",
+    "overlay/index.html",
     "README.md",
     "LICENSE"
   ],

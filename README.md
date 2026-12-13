@@ -143,10 +143,18 @@ createScreenEffect({
 
 ## System-Wide Desktop Overlay (Windows / macOS)
 
-Want `yellow-umbrella` floating across your entire OS desktop (above or behind your apps, completely click-through, with a system tray menu)?
+Run `yellow-umbrella` across your entire OS desktop (above your apps, completely click-through, with a system tray menu) directly from the npm package:
 
-- **End-users:** Download the standalone `.exe` installer (Windows) or `.dmg` (macOS) from **GitHub Releases** — no Node.js or npm required.
-- **Build locally from source:**
+```bash
+# Run immediately with npx (downloads Electron once on first run)
+npx yellow-umbrella
+
+# Or install globally and run anywhere
+npm install -g yellow-umbrella
+yellow-umbrella --preset sakura --interaction swirl
+```
+
+Or download the standalone `.exe` / `.dmg` from **GitHub Releases** (no Node.js required), or build it locally from source:
 
 ```bash
 # 1. Build the library from the repo root
