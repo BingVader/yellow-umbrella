@@ -1,6 +1,6 @@
 {
   "name": "yellow-umbrella",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-dependency TypeScript library for interactive, high-performance holiday and seasonal viewport effects.",
   "keywords": [
     "seasonal",

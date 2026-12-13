@@ -154,6 +154,14 @@ npm install -g yellow-umbrella
 yellow-umbrella --preset sakura --interaction swirl
 ```
 
+#### Changing Themes & Settings After Launch
+- **System Tray (Desktop Overlay):** Click or right-click the **yellow-umbrella** icon in your **Windows System Tray** (bottom-right taskbar, inside the `^` overflow menu if hidden) or **macOS Menu Bar** to switch:
+  - **Preset:** `Snow`, `Christmas`, `New Year`, `Halloween`, `Valentine's`, `Diwali`, `Sakura`, `Autumn`, `Fireflies`, `Rain`
+  - **Pointer Interaction:** `Repel`, `Attract`, `Swirl`, `None`
+  - **Density:** `0.5x`, `1x`, `1.5x`, `2x`
+  - **Pause / Resume** or **Quit**
+- **Web Apps:** Pass `showControls: true` to show the draggable on-screen control pill, or call `fx.setPreset('sakura')` / `fx.updateOptions({ interaction: 'swirl' })` programmatically.
+
 Or download the standalone `.exe` / `.dmg` from **GitHub Releases** (no Node.js required), or build it locally from source:
 
 ```bash

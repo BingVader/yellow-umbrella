@@ -79,12 +79,16 @@ function installElectronOnce() {
   }
 
   console.log('Setting up yellow-umbrella desktop overlay (first run only, installing Electron)...');
-  const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const res = spawnSync(npmCmd, ['install', '--no-save', 'electron@^33.2.0'], {
-    cwd: cacheDir,
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  });
+  const res =
+    process.platform === 'win32'
+      ? spawnSync('cmd.exe', ['/c', 'npm', 'install', '--no-save', 'electron@^33.2.0'], {
+          cwd: cacheDir,
+          stdio: 'inherit',
+        })
+      : spawnSync('npm', ['install', '--no-save', 'electron@^33.2.0'], {
+          cwd: cacheDir,
+          stdio: 'inherit',
+        });
 
   if (res.status !== 0) {
     console.error('Failed to install Electron for the desktop overlay.');
@@ -95,6 +99,9 @@ function installElectronOnce() {
 }
 
 const env = parseArgs(process.argv.slice(2));
+// Ensure Electron doesn't launch in plain Node.js mode when invoked from IDE terminals
+delete env.ELECTRON_RUN_AS_NODE;
+
 let electronBin = resolveElectronBinary();
 if (!electronBin) {
   electronBin = installElectronOnce();
