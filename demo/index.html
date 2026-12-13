@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>yellow-umbrella — Interactive Playground</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 680px;
+        width: 100%;
+        padding: 28px;
+        border-radius: 20px;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #94a3b8;
+        line-height: 1.5;
+      }
+      .section-title {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748b;
+        margin: 18px 0 8px;
+      }
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: #f8fafc;
+        padding: 8px 14px;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      }
+      button:hover {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.5);
+      }
+      button:active {
+        transform: scale(0.97);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>☂️ yellow-umbrella Playground</h1>
+      <p>
+        Move your mouse or finger across the screen to interact with particles.
+        You can also drag the floating control pill in the bottom-right corner.
+      </p>
+
+      <div class="section-title">Presets</div>
+      <div class="grid" id="preset-buttons"></div>
+
+      <div class="section-title">Pointer Interaction</div>
+      <div class="grid">
+        <button data-interaction="repel">Repel</button>
+        <button data-interaction="attract">Attract</button>
+        <button data-interaction="swirl">Swirl</button>
+        <button data-interaction="none">None</button>
+      </div>
+
+      <div class="section-title">Custom Mode</div>
+      <div class="grid">
+        <button id="emoji-btn">Custom Emojis (☂️ 🍋 ✨)</button>
+        <button id="wind-btn">Toggle Wind</button>
+      </div>
+    </main>
+
+    <script type="module">
+      import { createScreenEffect, CONTROL_PRESETS } from '../dist/index.js';
+
+      const fx = createScreenEffect({
+        preset: 'snow',
+        interaction: 'repel',
+        showControls: true,
+        respectReducedMotion: false,
+      });
+
+      const presetContainer = document.getElementById('preset-buttons');
+      for (const preset of CONTROL_PRESETS) {
+        const btn = document.createElement('button');
+        btn.textContent = preset.label;
+        btn.addEventListener('click', () => {
+          fx.updateOptions({ characters: undefined, preset: preset.id });
+        });
+        presetContainer.appendChild(btn);
+      }
+
+      document.querySelectorAll('[data-interaction]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fx.updateOptions({ interaction: btn.dataset.interaction });
+        });
+      });
+
+      document.getElementById('emoji-btn').addEventListener('click', () => {
+        fx.updateOptions({
+          preset: 'custom',
+          characters: ['☂️', '🍋', '✨'],
+        });
+      });
+
+      let windy = false;
+      document.getElementById('wind-btn').addEventListener('click', () => {
+        windy = !windy;
+        fx.updateOptions({ wind: windy ? 75 : 0 });
+      });
+    </script>
+  </body>
+</html>

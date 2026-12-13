@@ -1,0 +1,49 @@
+{
+  "name": "yellow-umbrella-overlay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "System-wide transparent, click-through Electron overlay for yellow-umbrella.",
+  "author": "yellow-umbrella",
+  "main": "main.cjs",
+  "scripts": {
+    "sync": "node sync-dist.mjs",
+    "start": "npm run sync && electron .",
+    "build:win": "npm run sync && electron-builder --win",
+    "build:mac": "npm run sync && electron-builder --mac",
+    "build": "npm run sync && electron-builder"
+  },
+  "build": {
+    "appId": "com.yellowumbrella.overlay",
+    "productName": "Yellow Umbrella",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "vendor/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}

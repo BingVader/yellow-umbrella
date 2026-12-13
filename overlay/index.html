@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>yellow-umbrella Overlay</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { createScreenEffect } from './vendor/yellow-umbrella.js';
+
+      const fx = createScreenEffect({
+        preset: 'snow',
+        interaction: 'repel',
+        intensity: 1,
+        respectReducedMotion: false,
+        showControls: false,
+      });
+
+      if (window.overlayAPI) {
+        window.overlayAPI.onUpdateOptions((opts) => {
+          fx.updateOptions(opts);
+        });
+        window.overlayAPI.onToggleRunning((running) => {
+          if (running) fx.start();
+          else fx.stop();
+        });
+      }
+    </script>
+  </body>
+</html>
